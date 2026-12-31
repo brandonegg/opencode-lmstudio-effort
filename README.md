@@ -59,6 +59,13 @@ Plugin sources are plain TypeScript loaded directly by OpenCode's Bun runtime;
 `@opencode/plugin` provides the authoring types. Dependencies are hoisted to
 the repo root by npm workspaces, so each package only declares its own.
 
+Shared development definitions live at the repo root so every package uses the
+same versions: TypeScript and `@types/node` are root `devDependencies`, and
+each package's `tsconfig.json` extends the shared `tsconfig.base.json`.
+Runtime dependencies (`@opencode/plugin`, `@opencode/schema`) stay in each
+package's own `package.json`, since each package is published independently
+and must declare them for npm consumers.
+
 ## Adding a plugin
 
 1. Create `packages/<name>/` with a `package.json` (name it
