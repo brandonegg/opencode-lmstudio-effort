@@ -19,10 +19,10 @@ even when the models and server fully support them.
 At startup (and every 60 seconds thereafter) it reads the server's native model
 list and maps each chat model's allowed reasoning options onto OpenCode variants:
 
-| LM Studio native option | OpenCode variant | Request body sent |
-| --- | --- | --- |
-| `off` | `#none` | `{ "reasoning_effort": "none" }` |
-| `low` / `medium` / `high` / `xhigh` / `minimal` | same name | `{ "reasoning_effort": "<level>" }` |
+| LM Studio native option                         | OpenCode variant | Request body sent                   |
+| ----------------------------------------------- | ---------------- | ----------------------------------- |
+| `off`                                           | `#none`          | `{ "reasoning_effort": "none" }`    |
+| `low` / `medium` / `high` / `xhigh` / `minimal` | same name        | `{ "reasoning_effort": "<level>" }` |
 
 The mapping is **per model and fully dynamic**: a model whose server entry only
 offers `off`/`on` gets only a `#none` variant; add or remove a model in LM
@@ -37,7 +37,7 @@ project `opencode.json`):
 
 ```jsonc
 {
-  "plugins": ["opencode-lmstudio-effort"]
+  "plugins": ["opencode-lmstudio-effort"],
 }
 ```
 
@@ -46,7 +46,7 @@ point OpenCode at this package directory instead:
 
 ```jsonc
 {
-  "plugins": ["./packages/lmstudio-effort"]
+  "plugins": ["./packages/lmstudio-effort"],
 }
 ```
 
@@ -71,9 +71,9 @@ automatically:
 {
   "providers": {
     "lmstudio": {
-      "settings": { "baseURL": "http://127.0.0.1:1235/v1" }
-    }
-  }
+      "settings": { "baseURL": "http://127.0.0.1:1235/v1" },
+    },
+  },
 }
 ```
 
@@ -103,9 +103,12 @@ From the repo root:
 
 ```sh
 npm install
-npm run typecheck
+npm run check        # format:check + lint + typecheck
 npm pack --dry-run --workspace=opencode-lmstudio-effort
 ```
+
+Formatting and linting are configured at the repo root (Prettier + ESLint);
+a Husky pre-commit hook formats and lints staged files via lint-staged.
 
 The plugin source is plain TypeScript loaded directly by OpenCode's Bun runtime;
 `@opencode/plugin` provides the authoring types.

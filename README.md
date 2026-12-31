@@ -8,10 +8,10 @@ independent npm package in `packages/*`, managed as an
 [npm workspace](https://docs.npmjs.com/cli/v10/using-npm/workspaces) monorepo.
 Install only the plugins you use.
 
-| Plugin | What it does |
-| --- | --- |
+| Plugin                                                 | What it does                                                                                                      |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
 | [`opencode-lmstudio-effort`](packages/lmstudio-effort) | Surfaces LM Studio / LM Studio Bionic reasoning effort levels as model variants, discovered live from the server. |
-| [`opencode-ollama-effort`](packages/ollama-effort) | Surfaces Ollama reasoning effort levels as model variants, discovered live from the server. |
+| [`opencode-ollama-effort`](packages/ollama-effort)     | Surfaces Ollama reasoning effort levels as model variants, discovered live from the server.                       |
 
 ## Install
 
@@ -20,7 +20,7 @@ project `opencode.json`):
 
 ```jsonc
 {
-  "plugins": ["opencode-lmstudio-effort", "opencode-ollama-effort"]
+  "plugins": ["opencode-lmstudio-effort", "opencode-ollama-effort"],
 }
 ```
 
@@ -29,7 +29,7 @@ point OpenCode at the package directory instead:
 
 ```jsonc
 {
-  "plugins": ["./packages/ollama-effort"]
+  "plugins": ["./packages/ollama-effort"],
 }
 ```
 
@@ -46,8 +46,17 @@ and how to point it at a non-default server.
 
 ```sh
 npm install          # installs all workspace packages
+npm run format       # format all files with Prettier
+npm run lint         # lint all files with ESLint (add :fix to auto-fix)
 npm run typecheck    # typechecks every workspace
+npm run check        # format:check + lint + typecheck (what CI runs)
 ```
+
+Code is formatted with Prettier and linted with ESLint (see `.prettierrc.json`
+and `eslint.config.js` at the repo root). A Husky pre-commit hook runs
+lint-staged, formatting and linting only the files you staged. CI
+(`.github/workflows/ci.yml`) runs `format:check`, `lint`, and `typecheck` on
+every pull request and on pushes to `main`.
 
 To inspect what a package would publish:
 

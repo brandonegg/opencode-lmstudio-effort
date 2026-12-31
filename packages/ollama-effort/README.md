@@ -19,10 +19,10 @@ At startup (and every 60 seconds thereafter) it lists models via
 `GET /api/tags` and reads each model's `thinking` metadata via
 `POST /api/show`, mapping the reported levels onto OpenCode variants:
 
-| Ollama `thinking.values` entry | OpenCode variant | Request sent |
-| --- | --- | --- |
-| `false` / `"off"` | `#none` | `reasoningEffort: "none"` |
-| `"low"` / `"medium"` / `"high"` / `"xhigh"` / `"minimal"` / `"max"` | same name | `reasoningEffort: "<level>"` |
+| Ollama `thinking.values` entry                                      | OpenCode variant | Request sent                 |
+| ------------------------------------------------------------------- | ---------------- | ---------------------------- |
+| `false` / `"off"`                                                   | `#none`          | `reasoningEffort: "none"`    |
+| `"low"` / `"medium"` / `"high"` / `"xhigh"` / `"minimal"` / `"max"` | same name        | `reasoningEffort: "<level>"` |
 
 The mapping is **per model and fully dynamic**: a model that reports
 `["low", "medium", "high", "xhigh"]` gets exactly those variants (no `#none`
@@ -39,7 +39,7 @@ project `opencode.json`):
 
 ```jsonc
 {
-  "plugins": ["opencode-ollama-effort"]
+  "plugins": ["opencode-ollama-effort"],
 }
 ```
 
@@ -48,7 +48,7 @@ point OpenCode at this package directory instead:
 
 ```jsonc
 {
-  "plugins": ["./packages/ollama-effort"]
+  "plugins": ["./packages/ollama-effort"],
 }
 ```
 
@@ -96,9 +96,12 @@ From the repo root:
 
 ```sh
 npm install
-npm run typecheck
+npm run check        # format:check + lint + typecheck
 npm pack --dry-run --workspace=opencode-ollama-effort
 ```
+
+Formatting and linting are configured at the repo root (Prettier + ESLint);
+a Husky pre-commit hook formats and lints staged files via lint-staged.
 
 The plugin source is plain TypeScript loaded directly by OpenCode's Bun runtime;
 `@opencode/plugin` provides the authoring types.
