@@ -1,37 +1,22 @@
 {
-  "name": "opencode-lmstudio-effort",
-  "version": "0.1.0",
-  "description": "OpenCode plugin that surfaces LM Studio / LM Studio Bionic reasoning effort levels as model variants, discovered live from the server's native API",
+  "name": "opencode-plugins",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Community OpenCode plugins for local LLM servers",
   "type": "module",
   "license": "MIT",
   "author": "brandonegg",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/brandonegg/opencode-lmstudio-effort.git"
+    "url": "git+https://github.com/brandonegg/opencode-plugins.git"
   },
-  "homepage": "https://github.com/brandonegg/opencode-lmstudio-effort#readme",
-  "bugs": {
-    "url": "https://github.com/brandonegg/opencode-lmstudio-effort/issues"
-  },
-  "keywords": [
-    "opencode",
-    "opencode-plugin",
-    "lmstudio",
-    "lm-studio",
-    "bionic",
-    "local-llm",
-    "reasoning",
-    "effort",
-    "variants"
+  "workspaces": [
+    "packages/*"
   ],
-  "exports": {
-    ".": "./src/index.ts"
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present"
   },
-  "files": [
-    "src"
-  ],
-  "dependencies": {
-    "@opencode/plugin": "^2.6.7",
-    "@opencode/schema": "^2.6.7"
+  "devDependencies": {
+    "typescript": "^5.9.0"
   }
 }
